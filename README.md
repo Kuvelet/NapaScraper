@@ -1,77 +1,54 @@
-# NAPA Listing & Pricing Scraper
+# NAPA Product & Price Scraping
 
-Collect product titles, part numbers, displayed prices, and product links from NAPA search-result pages into CSV files for review and analysis.
+Reviewing a retailer's product range means bringing together information spread across many listing pages. A useful comparison needs the product name, part number, price and source link together, with a record of when the observation was made.
 
-## The business problem
+I built this Python browser-automation workflow to collect that information from NAPA search results. It turns listing cards into structured CSV files that can be reviewed outside the website. The original requirement focused on lift-support listings and allowed a person to choose the browsing location before collection began.
 
-Product information can be spread across many pages of a retailer's catalog. Reviewing each listing manually makes it difficult to assemble a consistent set of observations for comparison. For this project, the requested workflow started with NAPA's lift-support search results and needed the information already visible on each listing card.
+## From search results to reviewable records
 
-The collection also needed to allow a person to choose a ZIP code or store before reading prices, because the browsing context can affect what the website displays.
+Each observation keeps the title, displayed part number, extracted price text, numeric price, product link and UTC timestamp. For example, the existing fictional fixture turns an "Example lift support" card with part number `DEMO 00123` and a displayed `$49.99` price into one row. The price remains available both as text and as `49.99` for sorting or analysis.
 
-## What I built
+Two outputs serve different review needs: a current-run snapshot shows the observations collected in that session, while a history file appends observations across runs.
 
-I developed a Python scraper that opens a visible browser, allows a 30-second manual setup step, collects listing-card fields, and follows the enabled **Next Page** control. It produces a file for the current run and a separate history file that accumulates observations.
+## How the collection works
 
-For example, a listing for a lift support becomes a row containing its title, displayed part number, price text, numeric price, product link, and UTC observation time. The following row is **fictional** and illustrates the output format; it is not a captured NAPA price.
+1. Load the configured search page, reusing saved browser state when available, and allow manual location setup.
+2. Wait for product cards to appear and their count to stabilize briefly.
+3. Read each visible card's fields, preferring its structured price attribute before looking for price text.
+4. Append completed rows to history and refresh the run snapshot after each page.
+5. Follow the next-page control, using its destination URL if the click fails. Stop when navigation ends, repeats a visited URL, or reaches the page limit.
 
-| Item title | Part number | Price text | Numeric price | Currency |
-|---|---|---|---:|---|
-| Example lift support | DEMO 00123 | $49.99 | 49.99 | USD |
+The primary extraction path works within each product card, keeping the title, identifier and price associated with the same listing. Incremental saving retains completed observations as the collection proceeds. The visited-page check addresses navigation loops; it is separate from product matching.
 
-The source uses a search URL as input. It does not require a part-number spreadsheet, open individual product pages, or explicitly scroll the page. Browser automation may scroll the pagination control into view when clicking it.
-
-## How it works
-
-1. Open the configured search URL in Chromium and load saved browser state when available.
-2. Pause for a person to accept cookies and select the appropriate ZIP code or store.
-3. Wait for product cards to appear and their count to stabilize, then extract fields from each visible card.
-4. Append each row to history and save a snapshot of the current run after each page.
-5. Click **Next Page**, with direct navigation to its URL as a fallback, and repeat until a stopping condition is reached.
-
-```mermaid
-flowchart LR
-    A[Search URL] --> B[Manual ZIP / store setup]
-    B --> C[Product listing cards]
-    C --> D[Field extraction]
-    D --> E[History CSV and run snapshot]
-    E --> F{Next page available?}
-    F -->|Yes| C
-    F -->|No| G[Finish]
-```
-
-## Technologies and system design
+## Technologies and design
 
 | Technology | Role |
 |---|---|
-| Python | Coordinates the collection loop, timestamps, delays, and file persistence. |
-| Playwright and Chromium | Load dynamic pages, preserve browser state, and operate pagination. |
-| JavaScript evaluated in the page | Reads fields from NAPA's rendered product-card elements. |
-| CSV | Stores observations in an accessible format for subsequent review or analysis. |
-| Jupyter | Provides an optional notebook interface to the same scraper source. |
+| Python | Coordinates page processing, price conversion, timestamps and file writes. |
+| Playwright and Chromium | Load rendered pages, maintain the browsing session and operate pagination. |
+| JavaScript | Reads product fields from the page's rendered elements. |
+| CSV | Stores current-run and historical observations in tabular files. |
+| Jupyter | Provides a notebook interface to the same collection code. |
 
-The implementation uses one browser context and page. Listing-card extraction keeps each product's fields together in the primary extraction path. An in-memory set of visited page URLs helps stop navigation loops. Incremental history writes retain completed observations when later processing fails, although the two output files are not transactional.
+One browser context and one page support the sequential workflow. Saved browser state carries cookies and preferences between sessions; it is distinct from the observation files.
 
-## My contribution
+## My contribution and practical value
 
-I defined the listing-based collection requirements, selected the fields and manual store-setup workflow, and iterated on the extraction and pagination behavior using supplied page markup and error reports. The implementation uses Playwright's browser automation capabilities and the website's existing listing interface.
+I defined the listing-based collection requirements, selected the output fields and manual store-selection step, and iterated on extraction and pagination using page markup and error reports. Playwright provides browser control; the project-specific work connects NAPA's listing structure to a consistent observation record.
 
-## Why it matters
+The resulting files give product and pricing reviewers a table they can filter, compare and trace back to individual listings. Keeping extracted price text beside the numeric value also makes parsing decisions inspectable.
 
-The output creates a structured record of what the browser displayed, which can support product-list reviews and pricing analysis. Keeping the original price text alongside a numeric value makes it easier to inspect parsing decisions.
+## Current scope
 
-The project demonstrates collection and persistence logic. It does not establish measured time savings, complete catalog coverage, exact product matching, or verified store-specific prices.
+The repository contains the complete v4.0 source, a matching notebook, fictional examples and existing offline verification. Recorded checks cover eight price cases, CSV writing, three listing fixtures, embedded JavaScript syntax and source/notebook consistency. They establish those local behaviors; current live-site compatibility and business impact have not been measured.
 
-## Current status and limitations
+This is listing-page collection. The output does not verify or record the selected store, and history retains repeated observations rather than maintaining a deduplicated product catalog. Extraction and persistence edge cases are documented in the technical notes. The public source preserves the original behavior; private conversations, browser sessions and real datasets are excluded.
 
-This repository preserves the complete v4.0 scraper and includes offline checks for its Python helpers, embedded JavaScript, notebook consistency, and synthetic listing fixtures. No new live NAPA run was performed while preparing this public package.
+## Implementation references
 
-- The primary extraction path reads rendered product cards. Its page-level fallback has a documented defect that can produce title-only rows.
-- A stable card count does not establish that all prices have loaded. Broad price fallback matching can select an unrelated dollar amount.
-- The selected store is not verified or recorded in the output. Saved browser state is not a resume checkpoint.
-- Repeated runs can append duplicate observations. There is no product deduplication or CSV schema migration.
-- Snapshot replacement, cleanup, and the broad runtime-error retry have known failure cases. These are described in the technical notes.
-- Offline checks do not establish current website compatibility, browser behavior, or price accuracy.
-
-See [technical context and limitations](docs/TECHNICAL_CONTEXT.md), [validation scope](docs/VALIDATION.md), and [source provenance](docs/PROVENANCE.md) for supporting detail.
+- [Collection source](napa_scraper.py) and [notebook](NapaScraper_V4_0.ipynb)
+- [Architecture, output fields and detailed behavior](docs/TECHNICAL_CONTEXT.md)
+- [Verification scope and evidence](docs/VALIDATION.md)
+- [Source provenance and public-package changes](docs/PROVENANCE.md)
 
 Built by [Can Kuvelet](https://kuvelet.github.io/portfolio/).
