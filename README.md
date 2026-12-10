@@ -26,10 +26,6 @@ Saved browser state retains cookies and preferences. It is separate from collect
 
 I defined the listing inputs and output fields, retained manual store selection, and refined extraction and pagination using page markup and error reports, with AI coding assistance.
 
-## Verification
-
-Recorded offline checks cover eight price cases, CSV writing, three synthetic listing fixtures, JavaScript syntax, and source/notebook consistency. One fixture reproduces the preserved title-only fallback defect. These checks describe local behavior, not current live-site compatibility.
-
 ## References
 
 - [Python source](napa_scraper.py) and [notebook](NapaScraper_V4_0.ipynb)
