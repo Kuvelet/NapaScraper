@@ -1,0 +1,49 @@
+{
+  "project": "NapaScraper",
+  "version": "v4.0",
+  "preparedDate": "2026-12-10",
+  "entrypoints": {
+    "python": "napa_scraper.py",
+    "notebook": "NapaScraper_V4_0.ipynb",
+    "windowsRun": "run.ps1",
+    "openNotebook": "open-jupyter.cmd"
+  },
+  "sourceUnchanged": true,
+  "input": "START_URL constant; no parts.csv",
+  "configurationLoadedFromJson": false,
+  "manualSetupSeconds": 30,
+  "outputColumns": [
+    "ts_utc",
+    "site",
+    "currency",
+    "itemtitle",
+    "part_number",
+    "price_raw",
+    "price_numeric",
+    "product_url"
+  ],
+  "outputs": {
+    "history": "napa_parts_history.csv",
+    "snapshot": "napa_parts_run.csv",
+    "browserState": "napa_state.json",
+    "diagnostics": "diag_cards.html"
+  },
+  "recreationGuide": "docs/RECREATE.md",
+  "agentInstructions": "AGENTS.md",
+  "technicalContext": "docs/TECHNICAL_CONTEXT.md",
+  "validation": "docs/validation.json",
+  "provenance": "docs/provenance.json",
+  "historicalDependencyLockAvailable": false,
+  "publicExamples": "fictional",
+  "runtimeInstallPerformed": false,
+  "liveWebsiteValidationPerformed": false,
+  "knownIssues": [
+    "Title-only fallback extraction",
+    "Readiness checks card count only",
+    "No selected-store provenance or verification",
+    "No deduplication, resume, schema migration, or concurrent-writer coordination",
+    "Snapshot fallback is not atomic; cleanup may skip final save",
+    "Broad RuntimeError handler can retry main",
+    "Pagination validates URL change only; can navigate once beyond page cap"
+  ]
+}

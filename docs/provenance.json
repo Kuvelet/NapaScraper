@@ -1,0 +1,88 @@
+{
+  "preparedDate": "2026-12-10",
+  "scope": "Public-package provenance; private originals remain separate and unchanged. Relative original paths describe the owner-held source snapshot, not runtime dependencies.",
+  "sourceVersion": "NAPA v4.0",
+  "sourceFiles": [
+    {
+      "originalRelativePath": "napa_scraper.py",
+      "originalSha256": "66f2fbd901552200cb02e993b8e0362d8aca2eef3bb6e0230fa700aa1f1fa303",
+      "publicPath": "napa_scraper.py",
+      "publicSha256": "66f2fbd901552200cb02e993b8e0362d8aca2eef3bb6e0230fa700aa1f1fa303",
+      "adaptation": "None: byte-identical complete v4.0 source."
+    },
+    {
+      "originalRelativePath": "NapaScraper_V4_0.ipynb",
+      "originalSha256": "eb0a3a543039f413301ee73f0ce95487d608ddfef3a16f44a79318d5aea2e5d2",
+      "publicPath": "NapaScraper_V4_0.ipynb",
+      "publicSha256": "11a6687eaccf66dd6c86c53d6875991829ee8bed9e9123cda3ecb90e855ec497",
+      "adaptation": "Introductory Markdown updated for independent public package; code cells unchanged and unexecuted."
+    },
+    {
+      "originalRelativePath": "recovery/offline_grid_check.js",
+      "originalSha256": "aee3e61db7656256e9eaa385ebcc713f3b2351cf3e106a6329d541dead65496c",
+      "publicPath": "tests/offline_grid_check.js",
+      "publicSha256": "a038a49a3ed4ab37c5ccd4311941e68ed366f2779248ffa02606f93ef3a4200c",
+      "adaptation": "Introductory provenance comment updated; adapter behavior unchanged."
+    },
+    {
+      "originalRelativePath": "recovery/validate_grid_fixtures.py",
+      "originalSha256": "5f3b70251c0cc71b25af5acd557f69243a5e2994fafa290a52abb36d764444f6",
+      "publicPath": "tests/validate_offline.py",
+      "publicSha256": "9dd043fe07be1f3a629e45ba8dc11688a15e497768e98fdfbf876465b1382d48",
+      "adaptation": "Source of fragment parser approach; new standalone validator uses synthetic fictional fixtures and no archives."
+    },
+    {
+      "originalRelativePath": "recovery/validate_offline.py",
+      "originalSha256": "8c0fec5bb9b130e225c5cb8847d021de20775fefd00c18ad3931cf2fe1219d4f",
+      "publicPath": "tests/validate_offline.py",
+      "publicSha256": "9dd043fe07be1f3a629e45ba8dc11688a15e497768e98fdfbf876465b1382d48",
+      "adaptation": "Source of isolated-helper and static-JavaScript checking approach; new standalone checks focus on this complete version."
+    },
+    {
+      "originalRelativePath": "config.example.json",
+      "originalSha256": "31dea4e40159ee482070661ecbb38bbb39a23ae9cafb31271425ef4696aaf924",
+      "publicPath": "config.example.json",
+      "publicSha256": "37938d099ada3bbabfc5f7368dc618933911065533d8f954f39fadbd9c0e8e60",
+      "adaptation": "Reference metadata updated to public source location; settings unchanged."
+    },
+    {
+      "originalRelativePath": "setup.ps1",
+      "originalSha256": "2e6fbde3f1b8e42e9df1f5d0d6f803eb0bed389c1fffe3c5b963bf5c6ac16013",
+      "publicPath": "setup.ps1",
+      "publicSha256": "151d96a0d3fe4ee5bc98123cf042b2f020ad05d64bfc7935c875626cb4873b78",
+      "adaptation": "Explicit Python command parameter and public-package messages added; still deliberate installation only."
+    },
+    {
+      "originalRelativePath": "run.ps1",
+      "originalSha256": "d70d310097db4f2e8d7a745d65055373a00a99f4cef794e33b845057711f0be2",
+      "publicPath": "run.ps1",
+      "publicSha256": "76ffa9e50501bd19ed204c83b8451c74efb66d21b2cd07542b7f450e3cd10bba",
+      "adaptation": "Public-package wording and recreation-document pointer; launch behavior unchanged."
+    }
+  ],
+  "newFiles": [
+    "README.md",
+    "AGENTS.md",
+    "docs/RECREATE.md",
+    "docs/TECHNICAL_CONTEXT.md",
+    "docs/VALIDATION.md",
+    "docs/PROVENANCE.md",
+    "PROJECT_CONTEXT.json",
+    "open-jupyter.cmd",
+    "examples/README.md",
+    "examples/sample-output.csv",
+    ".gitignore"
+  ],
+  "dependencyAdaptations": [
+    "requirements.txt adds nest_asyncio because the original RuntimeError fallback imports it even outside a notebook.",
+    "requirements-notebook.txt adds JupyterLab so a fresh machine can open the notebook; exact historical versions were unavailable."
+  ],
+  "excluded": [
+    "Private conversation and recovery archives",
+    "Earlier source versions",
+    "Browser state and cookies",
+    "Installed environments and browser binaries",
+    "Real website HTML and production outputs",
+    "Private machine paths and account identifiers"
+  ]
+}

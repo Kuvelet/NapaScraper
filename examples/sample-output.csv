@@ -1,0 +1,2 @@
+ts_utc,site,currency,itemtitle,part_number,price_raw,price_numeric,product_url
+2026-01-01T12:00:00+00:00,napaonline,USD,Example lift support,DEMO 00123,$49.99,49.99,https://example.invalid/en/p/DEMO_00123

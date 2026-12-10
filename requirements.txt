@@ -1,0 +1,4 @@
+# Runtime dependencies. Exact historical package versions were not recorded.
+# A fresh browser environment has not been installed or verified for this draft.
+playwright
+nest_asyncio

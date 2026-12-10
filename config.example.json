@@ -1,0 +1,48 @@
+{
+  "notice": "Reference only. The program does not load this JSON. Edit SETTINGS in napa_scraper.py or the matching notebook code cell.",
+  "source": "napa_scraper.py",
+  "settings": {
+    "START_URL": "https://www.napaonline.com/en/search?text=lift%20supports&referer=v2",
+    "HEADLESS": false,
+    "SITE_NAME": "napaonline",
+    "CURRENCY": "USD",
+    "WAIT_TIMEOUT_MS": 30000,
+    "DOM_STABLE_WINDOW_MS": 900,
+    "READ_DELAY_SEC": [
+      1.0,
+      1.8
+    ],
+    "PAGE_DELAY_SEC": [
+      1.2,
+      2.4
+    ],
+    "MAX_PAGES": 500,
+    "HISTORY_CSV": "napa_parts_history.csv",
+    "RUN_CSV": "napa_parts_run.csv",
+    "STORAGE_STATE_PATH": "napa_state.json",
+    "UA_POOL": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 13_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+    ],
+    "VIEWPORT_POOL": [
+      {
+        "width": 1400,
+        "height": 900
+      },
+      {
+        "width": 1536,
+        "height": 864
+      },
+      {
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "width": 1366,
+        "height": 768
+      }
+    ],
+    "ENABLE_DIAGNOSTICS": true
+  }
+}

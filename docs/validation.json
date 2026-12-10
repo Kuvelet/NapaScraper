@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "preparedDate": "2026-12-10",
+  "pythonVersion": "3.14.5",
+  "sourceSha256": "66f2fbd901552200cb02e993b8e0362d8aca2eef3bb6e0230fa700aa1f1fa303",
+  "pythonSyntaxPassed": true,
+  "notebookSourceEqual": true,
+  "notebookUnexecuted": true,
+  "configurationReferenceMatches": true,
+  "helpers": {
+    "priceCasesPassed": 8,
+    "csvChecksPassed": 4,
+    "scope": "Reviewed synchronous helpers only; normal filesystem round-trip, not crash safety.",
+    "negativeSignBehaviorPreserved": "The original parser returns 12.34 for -$12.34."
+  },
+  "scraperImported": false,
+  "scraperExecuted": false,
+  "networkUsed": false,
+  "browserStarted": false,
+  "dependenciesInstalled": false,
+  "javascript": {
+    "nodeVersion": "v24.22.3",
+    "parseChecks": [
+      {
+        "line": 92,
+        "method": "wait_for_function",
+        "passed": true
+      },
+      {
+        "line": 101,
+        "method": "evaluate",
+        "passed": true
+      },
+      {
+        "line": 213,
+        "method": "evaluate",
+        "passed": true
+      },
+      {
+        "line": 266,
+        "method": "add_init_script",
+        "passed": true
+      },
+      {
+        "line": 300,
+        "method": "evaluate",
+        "passed": true
+      },
+      {
+        "line": 323,
+        "method": "evaluate",
+        "passed": true
+      }
+    ],
+    "gridCases": [
+      {
+        "name": "synthetic_hydrated_card",
+        "provenance": "New fictional markup; no website response or company data.",
+        "classification": "synthetic extraction expectation",
+        "expectedMode": "cards",
+        "actual": {
+          "mode": "cards",
+          "items": [
+            {
+              "title": "Example lift support",
+              "part_number": "DEMO 00123",
+              "price_raw": "$49.99",
+              "product_url": "https://example.invalid/en/p/DEMO_00123"
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "key": "title",
+            "expected": "Example lift support",
+            "actual": "Example lift support",
+            "passed": true
+          },
+          {
+            "key": "part_number",
+            "expected": "DEMO 00123",
+            "actual": "DEMO 00123",
+            "passed": true
+          },
+          {
+            "key": "price_raw",
+            "expected": "$49.99",
+            "actual": "$49.99",
+            "passed": true
+          },
+          {
+            "key": "product_url",
+            "expected": "https://example.invalid/en/p/DEMO_00123",
+            "actual": "https://example.invalid/en/p/DEMO_00123",
+            "passed": true
+          }
+        ],
+        "status": "passed"
+      },
+      {
+        "name": "synthetic_data_price_preferred",
+        "provenance": "New fictional markup; no website response or company data.",
+        "classification": "synthetic extraction expectation",
+        "expectedMode": "cards",
+        "actual": {
+          "mode": "cards",
+          "items": [
+            {
+              "title": "Example lift support",
+              "part_number": "DEMO 00123",
+              "price_raw": "$25.00",
+              "product_url": "https://example.invalid/en/p/DEMO_00123"
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "key": "title",
+            "expected": "Example lift support",
+            "actual": "Example lift support",
+            "passed": true
+          },
+          {
+            "key": "part_number",
+            "expected": "DEMO 00123",
+            "actual": "DEMO 00123",
+            "passed": true
+          },
+          {
+            "key": "price_raw",
+            "expected": "$25.00",
+            "actual": "$25.00",
+            "passed": true
+          },
+          {
+            "key": "product_url",
+            "expected": "https://example.invalid/en/p/DEMO_00123",
+            "actual": "https://example.invalid/en/p/DEMO_00123",
+            "passed": true
+          }
+        ],
+        "status": "passed"
+      },
+      {
+        "name": "fallback_title_only_defect",
+        "provenance": "New fictional markup; no website response or company data.",
+        "classification": "known bug reproduction, not desired behavior",
+        "expectedMode": "fallback",
+        "actual": {
+          "mode": "fallback",
+          "items": [
+            {
+              "title": "Example lift support",
+              "part_number": null,
+              "price_raw": null,
+              "product_url": null
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "key": "title",
+            "expected": "Example lift support",
+            "actual": "Example lift support",
+            "passed": true
+          },
+          {
+            "key": "part_number",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "key": "price_raw",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "key": "product_url",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          }
+        ],
+        "status": "passed"
+      }
+    ],
+    "gridCasesPassed": 3,
+    "knownBugsReproduced": 1
+  }
+}

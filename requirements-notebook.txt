@@ -1,0 +1,4 @@
+-r requirements.txt
+# Optional notebook interface and kernel tooling selected for this public package.
+jupyterlab
+ipykernel
